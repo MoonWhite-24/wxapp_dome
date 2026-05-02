@@ -1,0 +1,98 @@
+<!-- 若是没有登录就显示登录界面 -->
+<block wx:if="{{!login}}">
+	<view class="collection-page-unlogged">
+	<!-- logo -->
+	<view class="hmly-logo" hover-class="none" hover-stop-propagation="false">
+		<image class="hmly-logo-img" src="http://localhost:5000/image/logo.png" mode="widthFix" lazy-load="false"></image>
+	</view>
+	<!-- 登录按钮 -->
+	<view class="hmly-login-button" hover-class="none" hover-stop-propagation="false">
+		<view class="hmly-wechat-login">
+			<button open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">
+				<text class="icon-message"></text> 微信登录
+			</button>
+		</view>
+		<view class="hmly-phone-login">
+			<button>手机号登录</button>
+		</view>
+	</view>
+	</view>
+</block>
+<block wx:else>
+	<!-- 搜索框 -->
+	<search></search>
+	<view class="collection-page-logged">
+	<!-- 功能栏 -->
+	<view class="hmly-title-bar">
+		<view class="hmly-item-title {{index == currentIndex ? 'hmly-active' : ' '}}" data-index="{{index}}"
+			bindtap="checkItem" wx:for="{{content}}" wx:key="index">
+			{{item.text}}
+		</view>
+	</view>
+	<swiper class="hmly-swiper-box" style="min-height:{{height}}px" duration="300" current="{{currentIndex}}"
+		bindchange="changeTab">
+		<swiper-item>
+			<block wx:if="{{favoritesList.length > 0}}">
+				<scroll-view scroll-y style="height: {{height}}px;">
+					<view class="hmly-collection-list">
+						<view class="hmly-collection-item" wx:for="{{favoritesList}}" wx:key="id" bindtap="gotoDetails" data-id="{{item.id}}">
+							<image class="hmly-collection-item-img" src="{{item.cover}}" mode="widthFix"></image>
+							<view class="hmly-collection-item-info">
+								<view class="hmly-collection-item-title">{{item.title}}</view>
+								<view class="hmly-collection-item-author">{{item.anchor.nickname}}</view>
+								<view class="hmly-collection-item-counts">
+									<text class="icon-video"></text>{{item.playCount}}
+									<text class="icon-list"></text>{{item.trackCount}}集
+								</view>
+							</view>
+							<view class="hmly-collection-item-remove" catchtap="removeFavorite" data-id="{{item.id}}">取消收藏</view>
+						</view>
+					</view>
+				</scroll-view>
+			</block>
+			<block wx:else>
+				<view class="hmly-no-content">
+					<text class="icon-empty text-gray" style="font-size:400rpx"></text>
+					<view class="hmly-but-box">
+						<text style="font-size:30rpx" class="text-gray">没有内容</text>
+						<button class="hmly-but">看看推荐</button>
+					</view>
+				</view>
+			</block>
+		</swiper-item>
+		<swiper-item>
+			<block>
+				<view class="hmly-no-content">
+					<text class="icon-empty text-gray" style="font-size:400rpx"></text>
+					<view class="hmly-but-box">
+						<text style="font-size:30rpx" class="text-gray">没有内容</text>
+						<button class="hmly-but">看看推荐</button>
+					</view>
+				</view>
+			</block>
+		</swiper-item>
+		<swiper-item>
+			<block>
+				<view class="hmly-no-content">
+					<text class="icon-empty text-gray" style="font-size:400rpx"></text>
+					<view class="hmly-but-box">
+						<text style="font-size:30rpx" class="text-gray">没有内容</text>
+						<button class="hmly-but">看看推荐</button>
+					</view>
+				</view>
+			</block>
+		</swiper-item>
+		<swiper-item>
+			<block>
+				<view class="hmly-no-content">
+					<text class="icon-empty text-gray" style="font-size:400rpx"></text>
+					<view class="hmly-but-box">
+						<text style="font-size:30rpx" class="text-gray">没有内容</text>
+						<button class="hmly-but">更多礼包</button>
+					</view>
+				</view>
+			</block>
+		</swiper-item>
+	</swiper>
+	</view>
+</block>

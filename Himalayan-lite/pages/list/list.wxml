@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="list-container">
+    <block wx:if="{{list.length > 0}}">
+      <view class="list-item" wx:for="{{list}}" wx:key="albumId" bindtap="gotoDetails" data-id="{{item.albumId}}">
+        <image class="cover" src="{{item.albumInfo.cover.startsWith('http') || item.albumInfo.cover.startsWith('/') ? item.albumInfo.cover : 'https://imagev2.xmcdn.com/' + item.albumInfo.cover}}" mode="aspectFill"></image>
+        <view class="info">
+          <view class="item-title">{{item.albumInfo.title}}</view>
+          <view class="item-intro">{{item.albumInfo.shortIntro}}</view>
+          <view class="play-info">
+            <view class="play-count"><text class="icon-video"></text>{{item.albumInfo.playCount}}</view>
+            <view class="track-count"><text class="icon-list"></text>{{item.statCountInfo.trackCount}}集</view>
+          </view>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="empty-tip">暂无内容</view>
+    </block>
+  </view>
+</view>

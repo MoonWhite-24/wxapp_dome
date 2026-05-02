@@ -1,0 +1,31 @@
+<view class="hmly-content-list">
+  <view class="hmly-bar-title">
+    <view class="hmly-title-left">{{title}}</view>
+    <view class="hmly-title-right" bindtap="goToList" data-module-key="{{moduleKey}}" data-title="{{title}}">查看全部<text class="icon-right"></text></view>
+  </view>
+  <block wx:for="{{showList}}" wx:key="index">
+    <view 
+      class="hmly-content" 
+      bindtap="gotoDetails" 
+      data-coverImg="{{item.albumInfo.cover}}"
+      data-title="{{item.albumInfo.title}}"
+      data-id="{{item.id}}"
+    >
+      <view class="hmly-content-img">
+        <image src="https://imagev2.xmcdn.com/{{item.albumInfo.cover}}" mode="widthFix" lazy-load="false"></image>
+      </view>
+      <view class="hmly-content-right">
+        <view class="hmly-content-title">
+          <view class="hmly-title-text">{{item.albumInfo.title}}</view>
+          <view class="hmly-introduction">{{item.albumInfo.customTitle}}</view>
+        </view>
+        <view class="hmly-count">
+          <view class="hmly-play-count">
+            {{item.statCountInfo.playCount}}
+          </view>
+          <view class="hmly-ji-count">{{item.statCountInfo.trackCount}}集</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

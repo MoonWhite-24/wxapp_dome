@@ -1,0 +1,164 @@
+/* 
+  ======== 
+  搜索部分css 
+  ========
+*/
+.hmly-search {
+	width: 90%;
+	height: auto;
+	display: flex;
+	align-items: center;
+	margin: 0rpx auto;
+}
+
+.hmly-search-left {
+	flex: 4;
+	background-color: rgb(240, 240, 240);
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	padding: 10rpx 20rpx;
+	border-radius: 15rpx;
+}
+
+.hmly-search input {
+	width: 90%;
+	height: 100%;
+	font-size: 29rpx;
+	margin-left: 20rpx;
+}
+
+.hmly-search-right {
+	flex: 0.5;
+	font-size: 30rpx;
+	color: #aaa;
+	text-align: center;
+	margin-left: 30rpx;
+}
+
+/* 
+  ======== 
+  搜索历史和热门搜索部分css 
+  ========
+*/
+.hmly-title {
+	width: 100%;
+	height: 50rpx;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	box-sizing: border-box;
+}
+
+.hmly-title-text {
+	color: #000;
+	font-weight: 700;
+}
+
+.hmly-history {
+	width: 90%;
+	height: auto;
+	margin: 0rpx auto;
+	margin-top: 80rpx;
+}
+
+.hmly-history-content {
+	width: 100%;
+	height: auto;
+	margin-top: 30rpx;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.hmly-content-item {
+	font-size: 33rpx;
+	text-align: center;
+	padding: 10rpx 20rpx;
+	margin: 0 20rpx 20rpx 0;
+	border-radius: 25rpx;
+}
+
+.hmly-hot {
+	width: 90%;
+	height: auto;
+	margin: 0rpx auto;
+	margin-top: 80rpx;
+}
+
+.hmly-hot-content {
+	width: 100%;
+	height: auto;
+	margin-top: 30rpx;
+}
+
+.hmly-hot-items {
+	width: 100%;
+	height: 50rpx;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 20rpx;
+}
+
+.hmly-item-left {
+	display: flex;
+	justify-content: flex-start;
+	font-size: 32rpx;
+}
+
+.hmly-search-results {
+  width: 90%;
+  margin: 0rpx auto;
+  margin-top: 20rpx;
+}
+
+.hmly-result-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.hmly-result-item-img {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 10rpx;
+  margin-right: 20rpx;
+}
+
+.hmly-result-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 150rpx;
+}
+
+.hmly-result-item-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.hmly-result-item-author {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.hmly-result-item-counts {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.hmly-result-item-counts text {
+  margin-right: 10rpx;
+}
+
+.hmly-item-title {
+	margin-left: 40rpx;
+}

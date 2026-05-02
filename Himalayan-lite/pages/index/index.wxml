@@ -1,0 +1,88 @@
+<view>
+	<!-- 搜索框 -->
+	<search></search>
+	<!-- 轮播图 -->
+	<view class="hmly-swiper-container">
+		<swiper 
+			class="hmly-swiper" 
+			autoplay="true" 
+			circular="true" 
+			interval="3000" 
+			easing-function="easeOutCubic"
+			current="{{swiperCurren}}" 
+			bindchange="swiperChange"
+		>
+			<!-- 轮播图图片 -->
+			<swiper-item class="hmly-swiper-item" wx:for="{{imgList}}" wx:key="index">
+				<!-- 加上widthFix可以使图片自适应 -->
+				<image src="{{item}}"></image>
+			</swiper-item>
+		</swiper>
+    
+		<view class="hmly-dots">
+			<block wx:for="{{imgList.length}}" wx:key="index">
+				<view class="hmly-dots-item{{index == swiperCurrent ? ' hmly-dot-active' : ''}}"></view>
+			</block>
+		</view>
+	</view>
+
+	<!-- 宫格导航 -->
+	<view class="hmly-nav">
+		<block>
+			<view class="hmly-nav-item" bindtap="goToCategoryList" data-module-key="{{item.moduleKey}}" data-text="{{item.text}}" wx:for="{{navList}}" wx:key="index">
+				<!-- 
+					因为没有合适的图，所以全部使用的一样的 
+					并且因为界面都是一致的就是内容不同，这里为了简单，使用的都是统一界面
+					解决办法：你可以通过页面传参的方式来进行区分
+					-->
+				<image class="hmly-nav-icon" src="{{item.icon}}" mode="widthFix" lazy-load="false"></image>
+				<text class="hmly-nav-text">{{item.text}}</text>
+			</view>
+		</block>
+	</view>
+
+<view class="hmly-like">
+    <view class="hmly-bar-title">
+        <view class="hmly-title-left">猜你喜欢</view>
+        <view class="hmly-title-right" bindtap="goToList" data-module-key="youshengshu" data-title="猜你喜欢">查看全部 <text class="icon-right"></text> </view>
+    </view>
+    <!-- 这没有使用数据绑定，因为是练手而且数据比较少 -->
+    <view class="hmly-like-item-box">
+        <view 
+            class="hmly-like-item" 
+            bindtap="gotoDetails" 
+            data-coverImg="{{item.albumInfo.cover}}" 
+            data-title="{{item.albumInfo.title}}"
+            data-id="{{item.id}}"
+            wx:for="{{guess}}"
+            wx:key="index"
+        >
+            <view class="hmly-like-img">
+                <image class="hmly-like-item-icon" src="{{item.albumInfo.cover.startsWith('http') ? item.albumInfo.cover : 'https://imagev2.xmcdn.com/' + item.albumInfo.cover}}" mode="widthFix"></image>
+                <view class="hmly-like-cover">
+                    <!-- text用来显示icon  暂无 -->
+                    <text class=""></text> {{item.statCountInfo.playCount}}
+                </view>
+            </view>
+            <view class="hmly-like-text">{{item.albumInfo.title}}</view>
+        </view>
+    </view>
+</view>
+
+	<!-- 有数据的时候显示 -->
+	<block wx:if="{{showitem}}">
+		<!-- 有声小说 -->
+		<showItem title="有声小说" showList="{{xiaoshuocontent}}" module-key="youshengshu"></showItem>
+    <!-- 相声评书 -->
+    <showItem title="相声评书" showList="{{xiangshengcontent}}" module-key="xiangsheng"></showItem>
+    <!-- 脱口秀 -->
+    <showItem title="脱口秀" showList="{{tuokocontent}}" module-key="yinyue"></showItem>
+	</block>
+	<block wx:else>
+		<view class="hmly-data-notip">
+			<view class="hmly-tip">
+				网络暂时走丢了，请稍后再试
+			</view>
+		</view>
+	</block>
+</view>

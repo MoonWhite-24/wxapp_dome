@@ -1,0 +1,64 @@
+<view class="container" wx:if="{{!isLoading}}">
+  <block wx:if="{{album}}">
+    <!-- 专辑信息 -->
+    <view class="hmly-top-title-bar">
+      <view class="hmly-bg" style="background-image: url({{album.cover}});" />
+      <view class="hmly-bar-item">
+        <view class="hmly-bar-item-top">
+          <view class="hmly-theme-bg-img" style="background-image: url({{album.cover}});" />
+          <view class="hmly-theme-info">
+            <view class="hmly-theme-title">{{album.title}}</view>
+            <view class="hmly-theme-author">{{album.anchor.nickname}} <text class="icon-right"></text></view>
+            <view class="hmly-view-info">
+              <view class="hmly-view-info-left">{{album.playCount}}人播放</view>
+              <text class="hmly-viewhmly-info-mid">|</text>
+              <view class="hmly-view-info-right">已更新{{album.trackCount}}期</view>
+              <text class="hmly-viewhmly-info-mid">|</text>
+              <view class="hmly-view-info-right" bindtap="toggleFavorite">
+                <text class="{{isFavorited ? 'icon-collection-fill' : 'icon-collection'}}" style="color: {{isFavorited ? '#ff520f' : ''}}"></text> {{isFavorited ? '已收藏' : '收藏'}}
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 节目列表 -->
+    <view class="hmly-performance">
+      <view class="hmly-selectbar">
+        <view class="hmly-list hmly-active">节目<text>{{album.trackCount}}</text></view>
+      </view>
+      <view class="hmly-play">
+        <view class="hmly-play-all"><text class="icon-video"></text> 播放全部</view>
+      </view>
+
+      <block wx:if="{{tracks.length > 0}}">
+        <view class="hmly-performance-content {{currentPlayingTrack && currentPlayingTrack.id === item.id ? 'playing-track' : ''}}" 
+              wx:for="{{tracks}}" wx:key="id" bindtap="playTrack" data-track="{{item}}">
+          <view class="hmly-performance-index">{{index + 1}}</view>
+          <view class="hmly-performance-info">
+            <view class="hmly-performance-info-top">
+              <view style="font-size:33rpx">{{item.title}}</view>
+              <view style="color:#aaaaaa">{{item.createDateFormat}}</view>
+            </view>
+            <view class="hmly-performance-info-bottom">
+              <view>
+                <text class="{{currentPlayingTrack && currentPlayingTrack.id === item.id && isPlaying ? 'icon-pause' : 'icon-play'}}" 
+                      style="font-size:32rpx; margin-right: 10rpx;"></text>
+                <text>{{item.playCount}}</text>
+              </view>
+              <view style="margin-left:20rpx"><text class="icon-time"></text>{{item.durationFormat}}</view>
+            </view>
+          </view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="empty-tracks-tip">剧集列表加载失败，请稍后再试</view>
+      </block>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="empty-tip">加载失败，请返回重试</view>
+  </block>
+</view>

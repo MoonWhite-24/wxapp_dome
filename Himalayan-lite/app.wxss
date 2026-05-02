@@ -1,0 +1,14 @@
+/* 引入icon样式库 */
+@import '/style/icons.wxss';
+@import '/style/common.wxss';
+@import '/style/color.wxss';
+
+page {
+  --bg-color: #f8f8f8; /* Light background */
+  --text-color: #333333; /* Dark text */
+  --secondary-text-color: #666666; /* Secondary dark text */
+  --border-color: #eeeeee; /* Light border */
+  --card-bg-color: #ffffff; /* White card background */
+  --nav-bg-color: #ffffff; /* White navigation background */
+  background-color: var(--bg-color);
+}

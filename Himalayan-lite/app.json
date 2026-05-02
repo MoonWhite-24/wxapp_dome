@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/classification/classification",
+    "pages/collection/collection",
+    "pages/user/user",
+    "pages/index/bangdan/bangdan",
+    "pages/details/details",
+    "pages/user/phoneLogin/phoneLogin",
+    "pages/search/search",
+    "pages/list/list",
+    "pages/points/points"
+  ],
+  "window": {
+    "navigationBarTitleText": "听小说",
+    "backgroundTextStyle": "light",
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "tabBar": {
+    "color": "#cdcdcd",
+    "selectedColor": "#ff520f",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "/image/home-icon.png",
+        "selectedIconPath": "/image/home-selectIcon.png"
+      },
+      {
+        "pagePath": "pages/classification/classification",
+        "text": "分类",
+        "iconPath": "/image/fen-icon.png",
+        "selectedIconPath": "/image/fen-selectIcon.png"
+      },
+      {
+        "pagePath": "pages/collection/collection",
+        "text": "收藏",
+        "iconPath": "/image/collection-icon.png",
+        "selectedIconPath": "/image/collection-selectIcon.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "/image/user-icon.png",
+        "selectedIconPath": "/image/user-selectIcon.png"
+      }
+    ]
+  },
+  "debug": true,
+  "sitemapLocation": "sitemap.json"
+}
